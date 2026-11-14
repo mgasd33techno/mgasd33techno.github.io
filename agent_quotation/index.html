@@ -341,6 +341,32 @@
       border-color: var(--gold);
     }
 
+    .hospital-claim-stepper button {
+      padding: 8px 14px;
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hospital-claim-stepper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .hospital-claim-stepper[hidden] {
+      display: none;
+    }
+
+    .hospital-claim-count {
+      min-width: 62px;
+      text-align: center;
+    }
+
     .section-note {
       color: var(--muted);
       margin-top: 10px;
@@ -1610,6 +1636,8 @@
         const sum = document.getElementById(`sum${i}`);
         const mat = document.getElementById(`mat${i}`);
         const booster = document.getElementById(`booster${i}`);
+        const hospitalClaimUnits = document.getElementById(`hospitalClaimUnits${i}`);
+        const hospitalClaimCheck = document.getElementById(`hospitalClaimCheck${i}`);
         const contrib = document.getElementById(`contrib${i}`);
         const crisisCheck = document.getElementById(`crisisCheck${i}`);
         const ci = document.getElementById(`ci${i}`);
@@ -1622,6 +1650,8 @@
           price: price ? price.value : "",
           sum: sum ? sum.value : "",
           mat: mat ? mat.value : "",
+          hospitalClaimUnits: hospitalClaimUnits ? hospitalClaimUnits.value : "0",
+          hospitalClaimCheck: hospitalClaimCheck ? hospitalClaimCheck.checked : false,
           booster: booster ? booster.checked : false,
           contrib: contrib ? contrib.checked : false,
           crisisCheck: crisisCheck ? crisisCheck.checked : false,
@@ -1646,6 +1676,19 @@
         
         const mat = document.getElementById(`mat${i}`);
         if (mat) mat.value = planFormData[i].mat;
+
+        const hospitalClaimUnits = document.getElementById(`hospitalClaimUnits${i}`);
+        if (hospitalClaimUnits) {
+          hospitalClaimUnits.value = planFormData[i].hospitalClaimUnits || "0";
+          const check = document.getElementById(`hospitalClaimCheck${i}`);
+          const controls = document.getElementById(`hospitalClaimControls${i}`);
+          check.checked = !!planFormData[i].hospitalClaimCheck;
+          const savedUnits = Math.trunc(Number(hospitalClaimUnits.value) || 0);
+          const units = check.checked ? Math.max(1, Math.min(8, savedUnits || 1)) : 0;
+          hospitalClaimUnits.value = String(units);
+          document.getElementById(`hospitalClaimCount${i}`).textContent = `${units} Unit${units === 1 ? "" : "s"}`;
+          controls.hidden = !check.checked;
+        }
         
         const booster = document.getElementById(`booster${i}`);
         if (booster) booster.checked = planFormData[i].booster;
@@ -1711,6 +1754,8 @@
           price: "",
           sum: "",
           mat: "",
+          hospitalClaimUnits: "0",
+          hospitalClaimCheck: false,
           booster: false,
           contrib: false,
           crisisCheck: false,
@@ -1824,6 +1869,20 @@
               <input id="acc${i}" placeholder="RM 0" inputmode="numeric">
             </div>
             ` : '')}
+            ${selected.type === 'medical' ? `
+            <div style="grid-column: 1 / -1;">
+              <label class="checkbox-label">
+                <input type="checkbox" id="hospitalClaimCheck${i}">
+                Hospital Cash Benefit
+              </label>
+              <input id="hospitalClaimUnits${i}" type="hidden" min="1" max="8" step="1" value="0">
+              <div class="hospital-claim-stepper" id="hospitalClaimControls${i}" hidden>
+                <button type="button" id="hospitalClaimDecrease${i}" aria-label="Decrease hospital benefit claim units">−</button>
+                <span class="hospital-claim-count" id="hospitalClaimCount${i}">0 Units</span>
+                <button type="button" id="hospitalClaimIncrease${i}" aria-label="Increase hospital benefit claim units">+</button>
+              </div>
+            </div>
+            ` : ''}
             <div style="grid-column: 1 / -1;">
               <label class="checkbox-label">
                 <input type="checkbox" id="cv20Check${i}">
@@ -1864,6 +1923,26 @@
         }
         attachCurrencyFormatting(planCard.querySelector(`#price${i}`));
         attachCurrencyFormatting(planCard.querySelector(`#sum${i}`));
+        const hospitalClaimUnits = planCard.querySelector(`#hospitalClaimUnits${i}`);
+        if (hospitalClaimUnits) {
+          const check = planCard.querySelector(`#hospitalClaimCheck${i}`);
+          const unitCount = planCard.querySelector(`#hospitalClaimCount${i}`);
+          const controls = planCard.querySelector(`#hospitalClaimControls${i}`);
+          const updateHospitalClaimUnits = (change) => {
+            const units = Math.max(1, Math.min(8, Number(hospitalClaimUnits.value) + change));
+            hospitalClaimUnits.value = String(units);
+            unitCount.textContent = `${units} Unit${units === 1 ? "" : "s"}`;
+          };
+
+          check.addEventListener("change", () => {
+            controls.hidden = !check.checked;
+            const units = check.checked ? 1 : 0;
+            hospitalClaimUnits.value = String(units);
+            unitCount.textContent = `${units} Unit${units === 1 ? "" : "s"}`;
+          });
+          planCard.querySelector(`#hospitalClaimDecrease${i}`).addEventListener("click", () => updateHospitalClaimUnits(-1));
+          planCard.querySelector(`#hospitalClaimIncrease${i}`).addEventListener("click", () => updateHospitalClaimUnits(1));
+        }
         const accInput = planCard.querySelector(`#acc${i}`);
         if (accInput) attachCurrencyFormatting(accInput);
         const ciInput = planCard.querySelector(`#ci${i}`);
@@ -2155,6 +2234,25 @@
           return selected.planTypes[i - 1] === "WarisanGold" ? "RM 3,000" : "—";
         });
       }
+        if (selected.type === "medical") {
+          const hospitalClaimUnitCounts = Array.from({ length: num }, (_, index) => {
+            const input = document.getElementById(`hospitalClaimUnits${index + 1}`);
+            const enabled = document.getElementById(`hospitalClaimCheck${index + 1}`);
+            return input && enabled && enabled.checked
+              ? Math.max(0, Math.min(8, Math.trunc(Number(input.value) || 0)))
+              : 0;
+          });
+          if (hospitalClaimUnitCounts.some(units => units > 0)) {
+            table += row(
+              "Hospital Cash Benefit<br>• Warded due to Surgery - Normal Room<br>• Warded due to Surgery - ICU / HDU",
+              i => {
+                const units = hospitalClaimUnitCounts[i - 1];
+                if (units === 0) return "<br> Not Available";
+                return `<br>• RM${(50 * units).toLocaleString()} per day<br>• RM${(100 * units).toLocaleString()} per day`;
+              }
+            );
+          }
+        }
         table += row("Cash Value - Year 20 (5% Average Per Year)", i => formatCurrencyDisplay(document.getElementById(`cv20${i}`).value));
         
 
