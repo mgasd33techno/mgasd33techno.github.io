@@ -1869,7 +1869,7 @@
               <input id="acc${i}" placeholder="RM 0" inputmode="numeric">
             </div>
             ` : '')}
-            ${selected.type === 'medical' ? `
+            ${selected.type === 'medical' || (selected.type === 'hibah' && selected.planTypes[i - 1] === 'AnugerahMax') ? `
             <div style="grid-column: 1 / -1;">
               <label class="checkbox-label">
                 <input type="checkbox" id="hospitalClaimCheck${i}">
@@ -2234,11 +2234,12 @@
           return selected.planTypes[i - 1] === "WarisanGold" ? "RM 3,000" : "—";
         });
       }
-        if (selected.type === "medical") {
+        if (selected.type === "medical" || selected.type === "hibah") {
           const hospitalClaimUnitCounts = Array.from({ length: num }, (_, index) => {
             const input = document.getElementById(`hospitalClaimUnits${index + 1}`);
             const enabled = document.getElementById(`hospitalClaimCheck${index + 1}`);
-            return input && enabled && enabled.checked
+            const supportsBenefit = selected.type === "medical" || selected.planTypes[index] === "AnugerahMax";
+            return supportsBenefit && input && enabled && enabled.checked
               ? Math.max(0, Math.min(8, Math.trunc(Number(input.value) || 0)))
               : 0;
           });
