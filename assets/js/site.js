@@ -192,7 +192,7 @@
 
   function renderAgentCard(agent) {
     const fullName = toTitleCase([agent.name, agent.name2].filter(Boolean).join(" ").replace(/\s+/g, " ").trim());
-    const role = toTitleCase(agent.title || "Wealth Planner");
+    const role = toTitleCase(agent.title || "Wealth Planner").replace(/\bIi\b/g, "II");
     const rawImg = String(agent.image || "").replace(/^\.\.\//, "").replace(/^\.\//, "");
     const imgSrc = withRoot(rawImg);
     const quoteLink = withRoot("getquote/index.html") + "#" + encodeURIComponent(agent.code);
