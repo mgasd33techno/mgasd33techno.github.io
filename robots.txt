@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Keep internal agency operational tools out of public search indexing
+Disallow: /agent_tool/
+Disallow: /agent_quotation/
+Disallow: /agency_performance/
+Disallow: /live_assistant/
+Disallow: /medical_journey/
+Disallow: /revival_policy/
+Disallow: /success_formula/
+Disallow: /invoice/
+Disallow: /test/
+
+Sitemap: https://mgasofficial.com/sitemap.xml
