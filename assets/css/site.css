@@ -715,6 +715,29 @@ h1, h2, h3, h4 {
   font-size: 0.85rem;
 }
 
+/* Scoped interactive floating canvas host for first-section heroes */
+.float-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.section-float-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
+.float-host > .container,
+.float-host > .container-narrow {
+  position: relative;
+  z-index: 3;
+}
+
 /* Interior Page Hero */
 .page-hero {
   position: relative;

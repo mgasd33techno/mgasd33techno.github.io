@@ -192,9 +192,12 @@
 
   function renderAgentCard(agent) {
     const fullName = toTitleCase([agent.name, agent.name2].filter(Boolean).join(" ").replace(/\s+/g, " ").trim());
-    const role = toTitleCase(agent.title || "Wealth Planner").replace(/\bIi\b/g, "II");
+    const role = toTitleCase(agent.title || "Wealth Planner");
     const rawImg = String(agent.image || "").replace(/^\.\.\//, "").replace(/^\.\//, "");
-    const imgSrc = withRoot(rawImg);
+    const fallbackSrc = withRoot(rawImg);
+    // Use "-1" portrait variant for agency leaders (e.g. Picture/N3M00001-1.jpg), keeping agents.json untouched
+    const leaderImg = agent.lead === true ? rawImg.replace(/(\.[^./?#]+)$/, "-1$1") : rawImg;
+    const imgSrc = withRoot(leaderImg);
     const quoteLink = withRoot("getquote/index.html") + "#" + encodeURIComponent(agent.code);
     const waLink = buildWhatsAppUrl(
       agent.whatsapp,
@@ -214,7 +217,7 @@
     return `
       <article class="team-card reveal in">
         <div class="team-photo">
-          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(fullName)} — ${escapeHtml(role)}" loading="lazy" />
+          <img src="${escapeHtml(imgSrc)}" data-fallback="${escapeHtml(fallbackSrc)}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){const f=this.dataset.fallback;this.removeAttribute('data-fallback');this.src=f;}" alt="${escapeHtml(fullName)} — ${escapeHtml(role)}" loading="lazy" />
         </div>
         <div class="team-info">
           <div class="team-unit-tag">${escapeHtml(getUnitPrefix(agent.code))}</div>

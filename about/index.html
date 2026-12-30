@@ -19,6 +19,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="../assets/css/site.css" />
+  <style>
+    /* Scoped exclusively to the "Our Agency" hero section */
+    #our-agency-hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: var(--bg-elevated);
+      background-image: url("../Picture/aboutimage1.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    #our-agency-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      /* Subtle dark overlay to preserve readability while keeping background visible */
+      background: linear-gradient(
+        180deg,
+        rgba(8, 8, 10, 0.66) 0%,
+        rgba(8, 8, 10, 0.56) 50%,
+        rgba(8, 8, 10, 0.72) 100%
+      );
+    }
+
+    #our-agency-hero .agency-float-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      display: block;
+    }
+
+    #our-agency-hero > .container {
+      position: relative;
+      z-index: 3;
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -77,7 +120,8 @@
 
   <main id="main-content">
     <!-- PAGE HERO -->
-    <section class="page-hero">
+    <section class="page-hero" id="our-agency-hero" data-float-theme="agency" aria-label="Our Agency">
+      <canvas class="agency-float-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html">Home</a>
@@ -333,5 +377,6 @@
   <script src="../assets/js/site-config.js"></script>
   <script src="../assets/js/translations.js"></script>
   <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/agency-float.js"></script>
 </body>
 </html>

@@ -255,6 +255,9 @@ window.MGAS_TRANSLATIONS = {
       "Kehadiran Tempatan Dipercayai Dengan Capaian Seluruh Negara",
     "We believe financial protection should begin with understanding, not sales pressure. Our advisors focus on explaining how Family Takaful works in plain language, reviewing your real priorities, and supporting your household well after a certificate is approved.":
       "Kami percaya perlindungan kewangan harus bermula dengan kefahaman, bukan tekanan jualan. Penasihat kami memberi tumpuan menerangkan Takaful Keluarga dalam bahasa mudah, menilai keutamaan sebenar dan menyokong keluarga anda walaupun selepas sijil diluluskan.",
+    "Our Story:": "Cerita Kami:",
+    "Founded in 2018, Muqmeen Group Alor Setar began with Norman Muhammad’s return to his hometown after spending several years working in Kuala Lumpur as a takaful advisor. From a team of fewer than 10 business partners and agents in Alor Setar, MGAS has grown steadily while remaining grounded in its original purpose: to serve families with clarity and care. Today, MGAS is supported by three additional agency units and more than 100 registered agents.":
+      "Ditubuhkan pada 2018, Muqmeen Group Alor Setar bermula apabila Norman Muhammad kembali ke kampung halamannya selepas bertahun-tahun bekerja di Kuala Lumpur sebagai penasihat takaful. Bermula dengan pasukan kurang daripada 10 rakan niaga dan ejen di Alor Setar, MGAS terus berkembang dengan tetap berpegang pada tujuan asalnya: melayani keluarga dengan jelas dan penuh keprihatinan. Kini, MGAS disokong oleh tiga unit agensi tambahan serta lebih daripada 100 ejen berdaftar.",
     "MGAS is an authorised takaful agency representing Prudential BSN Takaful Berhad, not the takaful operator itself.":
       "MGAS ialah agensi takaful berdaftar yang mewakili Prudential BSN Takaful Berhad, bukan pengendali takaful itu sendiri.",
     "Direction & Purpose": "Hala Tuju & Matlamat",
