@@ -1,8 +1,11 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>MGAS Quotation Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
   <style>
@@ -532,228 +535,731 @@
         margin: 0 auto 10px;
       }
     }
+    /* ======================================================================
+       REWORKED EDITORIAL QUOTATION PREVIEW & MOBILE / A4 PDF DESIGN
+       Designed for responsive previews and crisp A4 quotations.
+       Fully responsive for iPhone (390px) & Android (360px) + crisp A4 PDF.
+       ====================================================================== */
     #pdf-content {
       display: none;
-      background: #ffffff;
-      border: 1px solid #ffffff;
-      border-radius: 24px;
-      padding: 24px;
-      margin-top: 32px;
-      color: #111111;
-      max-width: 100%;
-      font-size: 0.9rem;
-      line-height: 1.35;
+      --q-hero-start: #14545b;
+      --q-hero-end: #0b333b;
+      --q-hero-eyebrow: rgba(235, 245, 240, 0.78);
+      --q-hero-name: #e6b8a2;
+      --q-pill-bg: rgba(255, 255, 255, 0.12);
+      --q-pill-border: rgba(255, 255, 255, 0.2);
+      --q-pill-text: #eef6f2;
+      --q-accent: #c9343d;
+      --q-accent-deep: #a6252d;
+      --q-accent-soft: #fdeeee;
+      --q-note-bg: #d97a7d;
+      --q-note-bg-alt: #cf6b6f;
+      --q-note-text: #ffffff;
+      --q-surface: #ffffff;
+      --q-card: #f2f4f3;
+      --q-card-border: #e1e6e4;
+      --q-ink: #16221e;
+      --q-muted: #5c6b65;
+      --q-rule: #e6eae8;
+      --q-row-alt: #fafbfa;
+      --q-footer-bg: #0b3a42;
+      --q-footer-text: #f3f7f5;
+      --q-footer-muted: rgba(235, 245, 240, 0.72);
+      --q-footer-accent: #d9a18e;
+      --q-contrib-bg: #f6faf8;
+
+      background: var(--q-surface);
+      color: var(--q-ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 28px auto 0;
+      width: 100%;
+      max-width: 820px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      -webkit-font-smoothing: antialiased;
     }
 
-    #pdf-content .invoice-header {
+    .a4-preview-frame {
+      position: relative;
+      width: 100%;
+      max-width: 794px;
+      margin: 28px auto 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .a4-preview-frame[hidden] {
+      display: none;
+    }
+
+    .a4-preview-frame #pdf-content.a4-preview-mode {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* THEMES */
+    #pdf-content.theme-prusbn {
+      --q-hero-start: #14545b;
+      --q-hero-end: #0b333b;
+      --q-hero-name: #e89b94;
+      --q-accent: #c9343d;
+      --q-accent-deep: #a3252d;
+      --q-note-bg: #cf7276;
+      --q-note-bg-alt: #c56266;
+      --q-footer-bg: #0b3a42;
+      --q-footer-accent: #e89b94;
+      --q-contrib-bg: #f0f6f3;
+    }
+
+    #pdf-content.theme-light {
+      --q-hero-start: #1e1e22;
+      --q-hero-end: #0d0d0f;
+      --q-hero-name: #e3c36e;
+      --q-accent: #b8922f;
+      --q-accent-deep: #8f6f1f;
+      --q-note-bg: #b8922f;
+      --q-note-bg-alt: #a17d24;
+      --q-footer-bg: #141417;
+      --q-footer-accent: #e3c36e;
+      --q-contrib-bg: #fbf7eb;
+    }
+
+    #pdf-content.theme-dark {
+      --q-hero-start: #0f0f12;
+      --q-hero-end: #050507;
+      --q-hero-name: #f0d07a;
+      --q-accent: #c9a43d;
+      --q-accent-deep: #997924;
+      --q-note-bg: #362e18;
+      --q-note-bg-alt: #2a2312;
+      --q-note-text: #f6e7bd;
+      --q-surface: #121216;
+      --q-card: #1b1b21;
+      --q-card-border: rgba(212, 175, 55, 0.2);
+      --q-ink: #f4f1ea;
+      --q-muted: #aba394;
+      --q-rule: rgba(255, 255, 255, 0.08);
+      --q-row-alt: rgba(255, 255, 255, 0.025);
+      --q-footer-bg: #08080a;
+      --q-footer-accent: #f0d07a;
+      --q-contrib-bg: rgba(201, 168, 76, 0.1);
+    }
+
+    #pdf-content.theme-lady {
+      --q-hero-start: #6e1646;
+      --q-hero-end: #3d0926;
+      --q-hero-name: #f7c0dc;
+      --q-accent: #d42b7f;
+      --q-accent-deep: #ab1d64;
+      --q-note-bg: #d4659a;
+      --q-note-bg-alt: #c4548a;
+      --q-footer-bg: #4c0d2f;
+      --q-footer-accent: #f7c0dc;
+      --q-contrib-bg: #fdf1f7;
+    }
+
+    #pdf-content.theme-kids-boy {
+      --q-hero-start: #2584c7;
+      --q-hero-end: #3849a8;
+      --q-hero-name: #fff0a8;
+      --q-accent: #ffb52e;
+      --q-accent-deep: #e78320;
+      --q-note-bg: #278eb2;
+      --q-note-bg-alt: #e99428;
+      --q-footer-bg: #243b78;
+      --q-footer-accent: #ffe17b;
+      --q-contrib-bg: #eef8fc;
+      --q-card: #f0f8fc;
+      --q-card-border: #d8eaf3;
+    }
+
+    #pdf-content.theme-kids-girl {
+      --q-hero-start: #bd4d91;
+      --q-hero-end: #6649a8;
+      --q-hero-name: #ffe2f0;
+      --q-accent: #ff9e62;
+      --q-accent-deep: #e86f83;
+      --q-note-bg: #c34f91;
+      --q-note-bg-alt: #ee8d65;
+      --q-footer-bg: #56346f;
+      --q-footer-accent: #ffd2e8;
+      --q-contrib-bg: #fff1f8;
+      --q-card: #fff4f9;
+      --q-card-border: #f1d9e7;
+    }
+
+    /* HERO BANNER */
+    .q-hero {
+      position: relative;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 18px;
+      padding: 28px 30px;
+      background: linear-gradient(125deg, var(--q-hero-start) 0%, var(--q-hero-end) 100%);
+      border-left: 6px solid var(--q-accent);
+      overflow: hidden;
+    }
+
+    .q-hero-arcs {
+      position: absolute;
+      right: 90px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      pointer-events: none;
+      opacity: 0.18;
+      background: radial-gradient(circle at 70.8% 50%,
+        transparent 0 58px,
+        rgba(255, 255, 255, 0.9) 59px 60px,
+        transparent 61px 83px,
+        rgba(255, 255, 255, 0.9) 84px 85px,
+        transparent 86px 108px,
+        rgba(255, 255, 255, 0.9) 109px 110px,
+        transparent 111px 133px,
+        rgba(255, 255, 255, 0.9) 134px 135px,
+        transparent 136px);
+    }
+
+    .q-kids-motifs {
+      display: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .q-kids-motif {
+      position: absolute;
+      line-height: 1;
+    }
+
+    #pdf-content.theme-kids-boy .q-hero-arcs,
+    #pdf-content.theme-kids-girl .q-hero-arcs {
+      background: none;
+      opacity: 1;
+    }
+
+    #pdf-content.theme-kids-boy .q-kids-motifs,
+    #pdf-content.theme-kids-girl .q-kids-motifs {
+      display: block;
+    }
+
+    #pdf-content.theme-kids-boy .q-kids-boy-motif {
+      color: #ffe17b;
+    }
+
+    #pdf-content.theme-kids-boy .q-kids-boy-motif:nth-child(1) {
+      top: 36px;
+      left: 28px;
+      font-size: 32px;
+      transform: rotate(-15deg);
+    }
+
+    #pdf-content.theme-kids-boy .q-kids-boy-motif:nth-child(2) {
+      top: 112px;
+      left: 104px;
+      color: #9de7f5;
+      font-size: 26px;
+      transform: rotate(12deg);
+    }
+
+    #pdf-content.theme-kids-boy .q-kids-boy-motif:nth-child(3) {
+      top: 178px;
+      left: 38px;
+      color: #ffb52e;
+      font-size: 38px;
+      transform: rotate(-12deg);
+    }
+
+    #pdf-content.theme-kids-boy .q-kids-boy-motif:nth-child(4) {
+      top: 45px;
+      left: 158px;
+      color: #ffffff;
+      font-size: 27px;
+    }
+
+    #pdf-content.theme-kids-girl .q-kids-girl-motif {
+      color: #ffd2e8;
+    }
+
+    #pdf-content.theme-kids-girl .q-kids-girl-motif:nth-child(1) {
+      top: 40px;
+      left: 32px;
+      font-size: 34px;
+      transform: rotate(-12deg);
+    }
+
+    #pdf-content.theme-kids-girl .q-kids-girl-motif:nth-child(2) {
+      top: 116px;
+      left: 105px;
+      color: #ffe17b;
+      font-size: 28px;
+      transform: rotate(12deg);
+    }
+
+    #pdf-content.theme-kids-girl .q-kids-girl-motif:nth-child(3) {
+      top: 178px;
+      left: 38px;
+      color: #ffb5a7;
+      font-size: 36px;
+    }
+
+    #pdf-content.theme-kids-girl .q-kids-girl-motif:nth-child(4) {
+      top: 48px;
+      left: 160px;
+      color: #ffffff;
+      font-size: 27px;
+    }
+
+    .q-hero-left {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .q-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--q-hero-eyebrow);
+      margin-bottom: 6px;
+    }
+
+    .q-client-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.55rem, 3.8vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--q-hero-name);
+      margin: 0 0 12px;
+      word-break: break-word;
+    }
+
+    .q-plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--q-pill-bg);
+      border: 1px solid var(--q-pill-border);
+      color: var(--q-pill-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+
+    .q-plan-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c7e6d5;
+      flex-shrink: 0;
+    }
+
+    .q-hero-badge {
+      position: relative;
+      z-index: 2;
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--q-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .q-hero-badge .q-shield-icon {
+      color: #ffffff;
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .q-hero-badge .q-shield-plus {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      color: var(--q-accent);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      transform: translate(-50%, -57%);
+    }
+
+    /* BODY WRAPPER */
+    .q-body {
+      padding: 20px 26px 24px;
+    }
+
+    /* META SUMMARY STRIP */
+    .q-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .q-meta-card {
+      background: var(--q-card);
+      border: 1px solid var(--q-card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .q-meta-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--q-muted);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .q-meta-value {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--q-ink);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    /* SWIPE HINT (mobile multi-plan only) */
+    .q-swipe-hint {
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--q-accent);
+      margin-bottom: 8px;
+    }
+
+    .q-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+    }
+
+    /* BENEFITS COMPARISON TABLE */
+    #pdf-content table.q-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 0;
+      table-layout: auto;
+      page-break-inside: auto;
+    }
+
+    #pdf-content table.q-table thead th {
+      background: transparent;
+      border: none;
+      padding: 0 4px 14px;
+      vertical-align: bottom;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    #pdf-content table.q-table thead th.q-col-label {
+      text-align: left;
+      padding-left: 0;
+      width: 44%;
+      min-width: 170px;
+    }
+
+    .q-benefit-heading {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--q-ink);
+      padding-bottom: 10px;
+      border-bottom: 2.5px solid var(--q-accent);
+    }
+
+    #pdf-content table.q-table thead th.q-col-plan {
+      min-width: 138px;
+      padding-right: 0;
+      padding-left: 8px;
+    }
+
+    .q-plan-card-head {
+      background: linear-gradient(145deg, var(--q-accent) 0%, var(--q-accent-deep) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    .q-plan-card-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 2px;
+    }
+
+    .q-plan-card-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .q-plan-card-price {
+      display: inline-block;
+      font-size: 0.94rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #pdf-content table.q-table tbody tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    #pdf-content table.q-table tbody td {
+      background: var(--q-surface);
+      color: var(--q-ink);
+      border: none;
+      border-bottom: 1px solid var(--q-rule);
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      line-height: 1.38;
+      vertical-align: middle;
+    }
+
+    #pdf-content table.q-table tbody tr:nth-child(even) td {
+      background: var(--q-row-alt);
+    }
+
+    #pdf-content table.q-table tbody tr.contribution-row td {
+      background: var(--q-contrib-bg) !important;
+      font-weight: 800;
+      color: var(--q-ink) !important;
+      border-bottom: 1.5px solid var(--q-card-border);
+      font-size: 0.82rem;
+    }
+
+    #pdf-content table.q-table tbody td.q-detail-cell {
+      padding-left: 12px;
+      position: relative;
+      text-align: left;
+      font-weight: 600;
+      color: var(--q-ink);
+      border-left: 3.5px solid var(--q-accent);
+    }
+
+    .q-detail-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--q-muted);
+      margin-top: 2px;
+      line-height: 1.32;
+    }
+
+    #pdf-content table.q-table tbody td.q-plan-cell {
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--q-ink);
+      font-size: 0.78rem;
+    }
+
+    #pdf-content table.q-table tbody td.q-plan-cell.is-empty {
+      color: var(--q-muted);
+      font-weight: 500;
+    }
+
+    /* HIGHLIGHT NOTE PILLS (Matches coral-rose bars in reference image) */
+    .q-notes {
+      margin-top: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .q-note-bar {
+      background: var(--q-note-bg);
+      color: var(--q-note-text);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .q-note-bar.alt {
+      background: var(--q-note-bg-alt);
+    }
+
+    .q-note-bar i {
+      margin-top: 2px;
+      font-size: 0.7rem;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    /* AGENT FOOTER BAR */
+    .q-agent-footer {
+      background: var(--q-footer-bg);
+      color: var(--q-footer-text);
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    #pdf-content .preview-title {
-      color: #111111;
-      font-size: clamp(1.4rem, 2vw, 1.8rem);
-      letter-spacing: 0.14em;
-      margin-bottom: 12px;
+    .q-agent-info {
+      min-width: 0;
     }
 
-    #pdf-content .summary p {
-      margin: 0;
-      color: #111111;
-      font-size: 0.87rem;
+    .q-agent-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--q-footer-accent);
+      letter-spacing: 0.02em;
+      line-height: 1.25;
     }
 
-    #pdf-content table {
-      color: #111111;
-      font-size: 0.55rem;
-      line-height: 1.15;
-    }
-
-    #pdf-content th,
-    #pdf-content td {
-      padding: 4px 6px;
-    }
-
-    #pdf-content th {
-      background: #f8e8b8;
-      color: #8b6a12;
-      font-size: 0.75rem;
-    }
-
-    #pdf-content td {
-      border-color: rgba(0, 0, 0, 0.08);
-    }
-
-    #pdf-content .footer {
-      margin-top: 24px;
-      color: #444444;
-      font-size: 0.70rem;
+    .q-agent-meta {
+      font-size: 0.74rem;
+      color: var(--q-footer-muted);
+      margin-top: 2px;
       line-height: 1.4;
     }
 
-    #pdf-content .agent-credit {
-      margin-top: 10px;
-      font-style: italic;
-      color: #333333;
-    }
-
-    #pdf-content .footer strong {
-      color: #000000 !important;
-    }
-
-    #pdf-content .footer i {
-      color: #857408;
+    .q-agent-contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 7px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 0.73rem;
       font-weight: 600;
     }
 
-    .invoice-header img {
-      max-height: 64px;
+    .q-agent-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .q-agent-brand img {
+      height: 44px;
+      width: auto;
       object-fit: contain;
+      mix-blend-mode: lighten;
     }
 
-    .divider {
-      height: 4px;
-      background: var(--gold);
-      border-radius: 999px;
-      margin: 22px 0;
+    /* FIXED A4 EXPORT CLONE — Always exact 210mm x 297mm A4 (794px x 1123px @ 96dpi) */
+    #pdf-content.pdf-export-mode {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 794px !important;
+      max-width: 794px !important;
+      min-width: 794px !important;
+      min-height: 1123px !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
     }
 
-    .preview-title {
-      text-align: center;
-      font-size: clamp(1.7rem, 2.3vw, 2rem);
-      margin: 0;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    #pdf-content.pdf-export-mode .q-body {
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
     }
 
-    .summary {
-      display: grid;
-      gap: 8px;
-      margin-top: 22px;
+    #pdf-content.pdf-export-mode .q-notes {
+      margin-top: auto !important;
+      padding-top: 16px !important;
     }
 
-    .summary p {
-      margin: 0;
-      font-size: 0.96rem;
-      line-height: 1.6;
+    #pdf-content.pdf-export-mode .q-swipe-hint {
+      display: none !important;
     }
 
-    .summary b {
-      color: #857408;
+    #pdf-content.pdf-export-mode .q-table-scroll {
+      overflow: visible !important;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      page-break-inside: avoid;
+    #pdf-content.pdf-export-mode .q-hero {
+      padding: 26px 30px;
     }
 
-    th,
-    td {
-      padding: 10px 12px;
-      border: 1px solid rgba(255,255,255,0.08);
-      text-align: left;
-      vertical-align: top;
-      font-size: 0.88rem;
+    #pdf-content.pdf-export-mode .q-client-name {
+      font-size: 2.2rem !important;
     }
 
-    th {
-      background: #121212;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    #pdf-content.pdf-export-mode .q-meta-strip {
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important;
     }
 
-    tr:nth-child(even) td {
-      background: rgba(255,255,255,0.04);
-    }
-    
-    .logo {
-      margin-left: 35px;
+    #pdf-content.pdf-export-mode table.q-table tbody td {
+      font-size: 0.74rem !important;
+      padding: 7px 10px !important;
     }
 
-    .logo-page {
-        width: 700px;   /* increase this value */
-        height: auto;   /* keeps aspect ratio */
-        margin-left: 35px;
+    /* Compact mode when many benefit rows exceed a single A4 sheet */
+    #pdf-content.pdf-export-mode.pdf-compact .q-hero {
+      padding: 20px 26px !important;
     }
 
-    .footer {
-      margin-top: 26px;
-      color: var(--muted);
-      line-height: 1.35;
-      font-size: 0.95rem;
+    #pdf-content.pdf-export-mode.pdf-compact .q-body {
+      padding: 14px 22px 16px !important;
     }
 
-    .footer p {
-      margin: 0;
-      white-space: pre-line;
+    #pdf-content.pdf-export-mode.pdf-compact .q-meta-strip {
+      margin-bottom: 14px !important;
     }
 
-    .footer strong {
-      color: var(--text);
+    #pdf-content.pdf-export-mode.pdf-compact table.q-table thead th {
+      padding-bottom: 8px !important;
     }
 
-    .plan-header {
-      text-align: center;
-      vertical-align: bottom;
-      line-height: 1.2;
+    #pdf-content.pdf-export-mode.pdf-compact table.q-table tbody td {
+      font-size: 0.69rem !important;
+      padding: 5px 8px !important;
+      line-height: 1.28 !important;
     }
 
-    .plan-header .plan-name {
-      display: block;
-      margin-top: 8px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #8b6a12;
+    #pdf-content.pdf-export-mode.pdf-compact .q-note-bar {
+      padding: 5px 10px !important;
+      font-size: 0.66rem !important;
     }
 
-    .hidden-input-group {
-      display: none;
-    }
-   
-    .hidden-input-group.visible {
-      display: block;
-    }
-
-    /* Table cell styling */
-    table .detail-cell {
-      /* Customize detail column here */
-      font-weight: 100;
-    }
-
-    table .plan-cell {
-      /* Customize plan columns here */
-      text-align: center;
-      font-weight: 500;
-    }
-
-    #pdf-content table .detail-cell {
-      /* PDF detail column styling */
-      font-weight: 100;
-      font-size: 0.70rem;
-    }
-
-    #pdf-content table .plan-cell {
-      /* PDF plan column styling */
-      text-align: center;
-      font-weight: 500;
-      font-size: 0.75rem;
-    }
-
-    tr.contribution-row td {
-      background: #e8e8e8 !important;
-      color: #555 !important;
-      font-weight: 600;
-    }
-
-    #pdf-content tr.contribution-row td {
-      background: #e8e8e8 !important;
-      color: #555 !important;
+    #pdf-content.pdf-export-mode.pdf-compact .q-agent-footer {
+      padding: 14px 24px !important;
     }
 
     /* THEME SELECTOR */
@@ -761,7 +1267,7 @@
       display: flex;
       gap: 12px;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
@@ -769,23 +1275,25 @@
       color: var(--text);
       font-size: 0.95rem;
       font-weight: 600;
+      margin: 0;
     }
 
     .theme-buttons {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
     .theme-btn {
-      padding: 8px 16px;
+      padding: 9px 16px;
       border: 2px solid rgba(212,175,55,0.3);
       background: transparent;
       color: var(--text);
-      border-radius: 6px;
+      border-radius: 999px;
       cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.3s ease;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
     }
 
     .theme-btn:hover {
@@ -799,244 +1307,7 @@
       border-color: var(--gold);
     }
 
-    /* MG LIGHT THEME (Default) */
-    #pdf-content.theme-light {
-      background: #ffffff;
-      color: #111111;
-    }
-
-    #pdf-content.theme-light table {
-      color: #111111;
-    }
-
-    #pdf-content.theme-light th {
-      background: #d4af37;
-      color: #58440b;
-    }
-
-    #pdf-content.theme-light td {
-      background: #ffffff;
-      color: #111111;
-    }
-
-    #pdf-content.theme-light tr:nth-child(even) td {
-      background: #f9f9f9;
-    }
-
-    #pdf-content.theme-light tr.contribution-row td {
-      background: #e8e8e8 !important;
-      color: #555 !important;
-      font-size: 1.5em;
-    }
-
-    #pdf-content.theme-light .summary p {
-      color: #111111;
-    }
-
-    #pdf-content.theme-light .summary b {
-      color: #d4af37;
-    }
-
-    #pdf-content.theme-light .footer i {
-      color: #d4af37;
-    }
-
-    #pdf-content.theme-light .plan-header .plan-name {
-      color: #58440b;
-    }
-
-    /* MG DARK THEME */
-    #pdf-content.theme-dark {
-      background: #ffffff;
-      color: #111111;
-    }
-
-    #pdf-content.theme-dark .preview-title {
-      color: #111111;
-    }
-
-    #pdf-content.theme-dark .summary p {
-      color: #111111;
-    }
-
-    #pdf-content.theme-dark .summary b {
-      color: #857408 ;
-    }
-
-    #pdf-content.theme-dark table {
-      color: #ffffff;
-    }
-
-    #pdf-content.theme-dark th {
-      background: #d4af37;
-      color: #000000;
-      font-weight: 600;
-    }
-
-    #pdf-content.theme-dark td {
-      background: #000000;
-      color: #ffffff;
-      border-color: rgba(212,175,55,0.2);
-    }
-
-    #pdf-content.theme-dark tr:nth-child(even) td {
-      background: #000000;
-    }
-
-    #pdf-content.theme-dark tr.contribution-row td {
-      background: #999999 !important;
-      color: #000000 !important;
-      font-size: 1.5em;
-    }
-
-    #pdf-content.theme-dark .summary p {
-      color: #000000;
-    }
-
-    #pdf-content.theme-dark .summary b {
-      color: #857408;
-    }
-
-    #pdf-content.theme-dark .footer {
-      color: #857408;
-    }
-
-    #pdf-content.theme-dark .footer strong {
-      color: #857408;
-    }
-
-    #pdf-content.theme-dark .footer i {
-      color: #857408;
-    }
-
-    #pdf-content.theme-dark .divider {
-      background: #857408;
-    }
-
-    #pdf-content.theme-dark .plan-header .plan-name {
-      color: #000000;
-    }
-
-    /* PRUSBN THEME */
-    #pdf-content.theme-prusbn {
-      background: #ffffff;
-      color: #000000;
-    }
-
-    #pdf-content.theme-prusbn .preview-title {
-      color: #000000;
-    }
-
-    #pdf-content.theme-prusbn .summary p {
-      color: #000000;
-    }
-
-    #pdf-content.theme-prusbn .summary b {
-      color: #0d8a96;
-    }
-
-    #pdf-content.theme-prusbn table {
-      color: #000000;
-    }
-
-    #pdf-content.theme-prusbn th {
-      background: #dc3545;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    #pdf-content.theme-prusbn td {
-      background: #dfffff;
-      color: #000000;
-      border-color: rgba(0, 0, 0, 0.1);
-    }
-
-    #pdf-content.theme-prusbn tr:nth-child(even) td {
-      background: #dfffff;
-    }
-
-    #pdf-content.theme-prusbn tr.contribution-row td {
-      background: #0d8a96 !important;
-      color: #ffffff !important;
-      font-size: 1.5em;
-    }
-
-    #pdf-content.theme-prusbn .plan-header .plan-name {
-      color: #ffffff;
-    }
-
-    #pdf-content.theme-prusbn .footer {
-      color: #ad2230;
-    }
-
-    #pdf-content.theme-prusbn .footer i {
-      color: #ad2230;
-    }
-
-    #pdf-content.theme-prusbn .divider {
-      background: linear-gradient(to right, #fe3347, #17e2f5);
-    }
-
-    /* LADY THEME */
-    #pdf-content.theme-lady {
-      background: #ffffff;
-      color: #4c1130;
-    }
-
-    #pdf-content.theme-lady .preview-title {
-      color: #6f0f44;
-    }
-
-    #pdf-content.theme-lady .summary p {
-      color: #4c1130;
-    }
-
-    #pdf-content.theme-lady .summary b {
-      color: #e62a8c;
-    }
-
-    #pdf-content.theme-lady table {
-      color: #4c1130;
-    }
-
-    #pdf-content.theme-lady th {
-      background: #e62a8c;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    #pdf-content.theme-lady td {
-      background: #ffe3f3;
-      color: #4c1130;
-      border-color: rgba(150, 24, 92, 0.15);
-    }
-
-    #pdf-content.theme-lady tr:nth-child(even) td {
-      background: #ffe8fa;
-    }
-
-    #pdf-content.theme-lady tr.contribution-row td {
-      background: #d93c84 !important;
-      color: #ffffff !important;
-      font-size: 1.5em;
-    }
-
-    #pdf-content.theme-lady .plan-header .plan-name {
-      color: #4c1130;
-    }
-
-    #pdf-content.theme-lady .footer {
-      color: #c42b7f;
-    }
-
-    #pdf-content.theme-lady .footer i {
-      color: #c42b7f;
-    }
-
-    #pdf-content.theme-lady .divider {
-      background: linear-gradient(to right, #ff82c7, #e62a8c);
-    }
-
+    /* MOBILE-FIRST FORM & PREVIEW ADJUSTMENTS (iPhone & Android) */
     @media (max-width: 980px) {
       .grid {
         grid-template-columns: 1fr;
@@ -1045,9 +1316,107 @@
       .field-grid {
         grid-template-columns: 1fr;
       }
+    }
 
-      .invoice-header {
-        justify-content: flex-start;
+    @media (max-width: 640px) {
+      .page {
+        width: calc(100% - 20px);
+        padding: 18px 0 44px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 20px;
+      }
+
+      input, select {
+        font-size: 16px; /* Prevents iOS Safari auto-zoom on input focus */
+      }
+
+      .button-group button {
+        padding: 12px 12px;
+        font-size: 0.88rem;
+        min-width: 92px;
+      }
+
+      .q-hero {
+        padding: 20px 18px;
+        gap: 12px;
+      }
+
+      .q-hero-arcs {
+        right: -30px;
+        width: 160px;
+        height: 160px;
+      }
+
+      #pdf-content.theme-kids-boy .q-kids-boy-motif:nth-child(1),
+      #pdf-content.theme-kids-girl .q-kids-girl-motif:nth-child(1) {
+        top: 24px;
+        left: 10px;
+      }
+
+      #pdf-content.theme-kids-boy .q-kids-boy-motif:nth-child(2),
+      #pdf-content.theme-kids-girl .q-kids-girl-motif:nth-child(2) {
+        top: 82px;
+        left: 66px;
+      }
+
+      #pdf-content.theme-kids-boy .q-kids-boy-motif:nth-child(3),
+      #pdf-content.theme-kids-girl .q-kids-girl-motif:nth-child(3) {
+        top: 125px;
+        left: 14px;
+      }
+
+      #pdf-content.theme-kids-boy .q-kids-boy-motif:nth-child(4),
+      #pdf-content.theme-kids-girl .q-kids-girl-motif:nth-child(4) {
+        top: 30px;
+        left: 112px;
+      }
+
+      .q-hero-badge {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+      }
+
+      .q-hero-badge .q-shield-icon {
+        font-size: 28px;
+      }
+
+      .q-body {
+        padding: 16px 14px 18px;
+      }
+
+      .q-meta-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .q-swipe-hint.show {
+        display: flex;
+      }
+
+      #pdf-content table.q-table thead th.q-col-label {
+        width: auto;
+        min-width: 145px;
+      }
+
+      #pdf-content table.q-table thead th.q-col-plan {
+        min-width: 122px;
+      }
+
+      .q-agent-footer {
+        padding: 16px 18px;
+      }
+
+      .q-agent-brand img {
+        height: 36px;
+      }
+
+      .primary-btn {
+        width: 100%;
+        max-width: 340px;
       }
     }
 
@@ -1178,10 +1547,12 @@
       <div class="theme-selector">
         <label>Choose Theme:</label>
         <div class="theme-buttons">
-          <button type="button" class="theme-btn active" onclick="setTheme('light')" id="themeLight">MG Light</button>
+          <button type="button" class="theme-btn active" onclick="setTheme('prusbn')" id="themePrusbn">PruBSN</button>
+          <button type="button" class="theme-btn" onclick="setTheme('light')" id="themeLight">MG Light</button>
           <button type="button" class="theme-btn" onclick="setTheme('dark')" id="themeDark">MG Dark</button>
-          <button type="button" class="theme-btn" onclick="setTheme('prusbn')" id="themePrusbn">PruBSN</button>
           <button type="button" class="theme-btn" onclick="setTheme('lady')" id="themeLady">Lady</button>
+          <button type="button" class="theme-btn" onclick="setTheme('kids-boy')" id="themeKidsBoy">Boy</button>
+          <button type="button" class="theme-btn" onclick="setTheme('kids-girl')" id="themeKidsGirl">Girl</button>
         </div>
       </div>
     </div>
@@ -1197,31 +1568,92 @@
 
     <hr style="border:none; border-top:1px solid rgba(212,175,55,0.15); margin:40px 0;">
 
-    <div id="pdf-content">
-      <div class="invoice-header">
-        <img src="../Picture/mglogo2.jpg" alt="MGAS logo" class = "logo">
-        <img src="../Picture/prubsnlogo1.png" alt="PruBSN logo">
-      </div>
-      <div class="divider"></div>
-      <h1 class="preview-title"><span id="title_type"></span> Quotation</h1>
-      <div class="summary">
-        <p><b>SPECIALLY MADE FOR:</b> <strong><span id="t_name"></span></strong></p>
-        <p><b>AGE NEXT BIRTHDAY:</b> <strong><span id="t_age"></span></strong></p>
-      </div>
-      <div id="table-area"></div>
-      <div class="footer">
-        <p>
-          <strong>Designed by:</strong>
-          <i>
-            <span id="a_name"></span>
-            <span id="a_code"></span>
-            PRUDENTIAL BSN TAKAFUL BERHAD
-            MUQMEEN GROUP
-            <span id="a_phone"></span>
-          </i>
-        </p>
+    <div id="quotation-preview-frame" class="a4-preview-frame" hidden>
+      <div id="pdf-content" class="theme-prusbn">
+      <!-- HERO BANNER -->
+      <div class="q-hero">
+        <div class="q-hero-arcs" aria-hidden="true">
+          <span class="q-kids-motifs q-kids-boy-motifs">
+            <i class="fa-solid fa-star q-kids-motif q-kids-boy-motif"></i>
+            <i class="fa-solid fa-rocket q-kids-motif q-kids-boy-motif"></i>
+            <i class="fa-solid fa-futbol q-kids-motif q-kids-boy-motif"></i>
+            <i class="fa-solid fa-star q-kids-motif q-kids-boy-motif"></i>
+          </span>
+          <span class="q-kids-motifs q-kids-girl-motifs">
+            <i class="fa-solid fa-heart q-kids-motif q-kids-girl-motif"></i>
+            <i class="fa-solid fa-wand-sparkles q-kids-motif q-kids-girl-motif"></i>
+            <i class="fa-solid fa-face-smile q-kids-motif q-kids-girl-motif"></i>
+            <i class="fa-solid fa-star q-kids-motif q-kids-girl-motif"></i>
+          </span>
+        </div>
+        <div class="q-hero-left">
+          <div class="q-eyebrow">Specially Prepared For</div>
+          <h1 class="q-client-name" id="t_name">—</h1>
+          <div class="q-plan-pill">
+            <span class="q-plan-pill-dot" aria-hidden="true"></span>
+            <span id="title_type">PruBSN Medical Quotation</span>
+          </div>
+        </div>
+        <div class="q-hero-badge" id="qHeroBadge" aria-hidden="true">
+          <i class="fa-solid fa-shield q-shield-icon" aria-hidden="true"></i>
+          <span class="q-shield-plus" aria-hidden="true">+</span>
+        </div>
       </div>
 
+      <!-- BODY -->
+      <div class="q-body">
+        <div class="q-meta-strip" id="qMetaStrip">
+          <div class="q-meta-card">
+            <div class="q-meta-label">Proposal Plan</div>
+            <div class="q-meta-value" id="meta_plan">—</div>
+          </div>
+          <div class="q-meta-card">
+            <div class="q-meta-label">Age Next Birthday</div>
+            <div class="q-meta-value" id="t_age">—</div>
+          </div>
+          <div class="q-meta-card" id="meta_job_card">
+            <div class="q-meta-label">Occupation</div>
+            <div class="q-meta-value" id="meta_job">—</div>
+          </div>
+          <div class="q-meta-card">
+            <div class="q-meta-label">Smoking Status</div>
+            <div class="q-meta-value" id="meta_smoke">—</div>
+          </div>
+          <div class="q-meta-card">
+            <div class="q-meta-label">Brand Partner</div>
+            <div class="q-meta-value">PruBSN · MGAS</div>
+          </div>
+        </div>
+
+        <div class="q-swipe-hint" id="qSwipeHint">
+          <i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>
+          <span>Swipe table to compare plans</span>
+        </div>
+
+        <div class="q-table-scroll">
+          <div id="table-area"></div>
+        </div>
+
+        <div class="q-notes" id="qNotes"></div>
+      </div>
+
+      <!-- AGENT FOOTER BAR -->
+      <div class="q-agent-footer">
+        <div class="q-agent-info">
+          <div class="q-agent-name" id="a_name">—</div>
+          <div class="q-agent-meta">
+            <span id="a_code">—</span> &middot; Prudential BSN Takaful Berhad &middot; Muqmeen Group
+          </div>
+          <div class="q-agent-contact-pill">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span id="a_phone">—</span>
+          </div>
+        </div>
+        <div class="q-agent-brand">
+          <img src="../Picture/mglogo.png" alt="MGAS Logo" crossorigin="anonymous" />
+        </div>
+      </div>
+      </div>
     </div>
 
     <div id="downloadSection" class="actions" style="display: none;">
@@ -1616,8 +2048,8 @@
       }
     }
 
-    // Theme management
-    let selectedTheme = "light";
+    // Theme management (default: PruBSN)
+    let selectedTheme = "prusbn";
 
     function setTheme(theme) {
       selectedTheme = theme;
@@ -1625,6 +2057,37 @@
       document.getElementById("themeDark").classList.toggle("active", theme === "dark");
       document.getElementById("themePrusbn").classList.toggle("active", theme === "prusbn");
       document.getElementById("themeLady").classList.toggle("active", theme === "lady");
+      document.getElementById("themeKidsBoy").classList.toggle("active", theme === "kids-boy");
+      document.getElementById("themeKidsGirl").classList.toggle("active", theme === "kids-girl");
+      const pdfContent = document.getElementById("pdf-content");
+      if (pdfContent) {
+        const previewMode = pdfContent.classList.contains("a4-preview-mode");
+        pdfContent.className = `theme-${selectedTheme}${previewMode ? " pdf-export-mode a4-preview-mode" : ""}`;
+        fitA4Preview();
+      }
+    }
+
+    function fitA4Preview() {
+      const frame = document.getElementById("quotation-preview-frame");
+      const preview = document.getElementById("pdf-content");
+      if (!frame || !preview || frame.hidden) return;
+
+      const pageWidth = 794;
+      const pageHeight = 1123;
+      const widthScale = Math.min(1, frame.clientWidth / pageWidth);
+      preview.classList.remove("pdf-compact");
+      preview.style.transform = "";
+      preview.style.left = "0px";
+
+      if (preview.scrollHeight > pageHeight) {
+        preview.classList.add("pdf-compact");
+      }
+
+      const contentScale = Math.min(1, pageHeight / preview.scrollHeight);
+      preview.style.transform = `scale(${(widthScale * contentScale).toFixed(4)})`;
+      preview.style.left = `${pageWidth * (1 - contentScale) / 2}px`;
+      frame.style.height = `${pageHeight * widthScale}px`;
+      frame.style.background = selectedTheme === "dark" ? "#121216" : "#ffffff";
     }
 
     // Store form data for each plan
@@ -2006,43 +2469,64 @@
         const agentPhone = formatNumbersOnlyOutput(document.getElementById("agent_phone").value);
         const agentCode = formatAlphaNumericUpperCase(document.getElementById("agent_code").value);
 
-        const rawProspectName = document.getElementById("prospect_name").value.trim().toUpperCase();
-        const rawJob = document.getElementById("job").value.trim().toUpperCase();
+        const rawProspectName = document.getElementById("prospect_name").value.trim();
+        const rawJob = document.getElementById("job").value.trim();
         const smoke = document.getElementById("smoke").value;
         const age = formatNumbersOnlyOutput(document.getElementById("age").value);
         const num = selected.numPlans;
 
-        const smokeLabel = smoke === "is_smoking" ? "SMOKER" : "NON SMOKER";
-
-        let speciallyMadeFor = "—";
-        if (rawProspectName) {
-          if (rawJob) {
-            speciallyMadeFor = `${rawProspectName} / ${rawJob} / ${smokeLabel}`;
-          } else {
-            speciallyMadeFor = `${rawProspectName} / ${smokeLabel}`;
-          }
-        }
+        const smokeLabel = smoke === "is_smoking" ? "Smoker" : "Non-Smoker";
+        const displayName = rawProspectName
+          ? rawProspectName.replace(/\b([a-z])/g, (m) => m.toUpperCase())
+          : "Valued Client";
 
         document.getElementById("a_name").innerText = agentName;
-        document.getElementById("a_phone").innerText = agentPhone;
+        document.getElementById("a_phone").innerText = agentPhone !== "—" ? "+60 " + agentPhone.replace(/^60|^0/, "") : "—";
         document.getElementById("a_code").innerText = agentCode;
-        document.getElementById("t_name").innerText = speciallyMadeFor;
-        document.getElementById("t_age").innerText = age || "-";
-        
-        // Check for custom title
-        const customTitleInput = document.getElementById("customTitle").value.trim();
-        const titleText = customTitleInput && customTitleInput.length > 3 ? customTitleInput.toUpperCase() : selected.type.toUpperCase();
-        document.getElementById("title_type").innerText = titleText;
+        document.getElementById("t_name").innerText = displayName;
+        document.getElementById("t_age").innerText = age && age !== "—" ? `${age} years old` : "—";
 
+        // Populate editorial meta strip
+        const uniquePlanNames = Array.from(new Set(selected.planTypes.slice(0, num)));
+        document.getElementById("meta_plan").innerText = uniquePlanNames.join(" / ") || "—";
+        const jobCard = document.getElementById("meta_job_card");
+        if (rawJob) {
+          document.getElementById("meta_job").innerText = rawJob;
+          if (jobCard) jobCard.style.display = "";
+        } else if (jobCard) {
+          jobCard.style.display = "none";
+        }
+        document.getElementById("meta_smoke").innerText = smokeLabel;
+
+        // Check for custom title / pill text
+        const customTitleInput = document.getElementById("customTitle").value.trim();
+        const typeLabel = selected.type === "medical" ? "Medical Card" : "Hibah Takaful";
+        const pillText = customTitleInput && customTitleInput.length > 3
+          ? customTitleInput
+          : `PruBSN ${uniquePlanNames.join(" & ")} — ${typeLabel}`;
+        document.getElementById("title_type").innerText = pillText;
+
+        // Toggle mobile swipe hint for multi-plan comparison
+        const swipeHint = document.getElementById("qSwipeHint");
+        if (swipeHint) swipeHint.classList.toggle("show", num >= 2);
 
         let table = `
-          <table>
-            <tr>
-              <th>Detail</th>`;
+          <table class="q-table">
+            <thead>
+              <tr>
+                <th class="q-col-label"><span class="q-benefit-heading">BENEFITS &amp; COVERAGES</span></th>`;
         for (let i = 1; i <= num; i++) {
-          table += `<th class="plan-header"><span class="plan-name">${selected.planTypes[i - 1]}</span><span class="plan-number">Plan ${i}</span></th>`;
+          const priceVal = formatCurrencyDisplay(document.getElementById(`price${i}`).value);
+          table += `
+                <th class="q-col-plan">
+                  <div class="q-plan-card-head">
+                    <span class="q-plan-card-tag">Plan ${i}</span>
+                    <span class="q-plan-card-name">${selected.planTypes[i - 1]}</span>
+                    <span class="q-plan-card-price">${priceVal}</span>
+                  </div>
+                </th>`;
         }
-        table += `</tr>`;
+        table += `</tr></thead><tbody>`;
 
         const row = (label, fn, rowClass = "") => {
           let cells = [];
@@ -2054,30 +2538,27 @@
               cells.push("—");
             }
           }
-          // Check if all cells are "—"
+          // Skip row if all empty
           const hasValue = cells.some(cell => cell !== "—");
-          if (!hasValue) return ""; // Skip row if all empty
-          
+          if (!hasValue) return "";
+
           // For "Contribution Waived" row, skip if all are "No"
           if (label === "Contribution Waived upon Critical Illness or TPD") {
-            const hasYes = cells.some(cell => cell === "Yes");
-            if (!hasYes) return ""; // Skip if no "Yes" found
+            if (!cells.some(cell => cell === "Yes")) return "";
           }
-          
+
           const trClass = rowClass ? ` class="${rowClass}"` : "";
-          let r = `<tr${trClass}><td class="detail-cell"><b>${label}</b></td>`;
+          let r = `<tr${trClass}><td class="q-detail-cell">${label}</td>`;
           cells.forEach(cell => {
-            r += `<td class="plan-cell">${cell}</td>`;
+            const emptyCls = cell === "—" ? " is-empty" : "";
+            r += `<td class="q-plan-cell${emptyCls}">${cell}</td>`;
           });
           return r + `</tr>`;
         };
 
         table += row(
-          `<strong>Contribution</strong>`,
-          i => {
-            const value = formatCurrencyDisplay(document.getElementById(`price${i}`).value);
-            return `<strong>${value}</strong>`;
-          },
+          `Monthly Contribution`,
+          i => formatCurrencyDisplay(document.getElementById(`price${i}`).value),
           "contribution-row"
         ); 
        table += row("Maturity Age", i => {
@@ -2244,28 +2725,55 @@
               : 0;
           });
           if (hospitalClaimUnitCounts.some(units => units > 0)) {
-            table += row(
-              "Hospital Cash Benefit<br>• Warded due to Surgery - Normal Room<br>• Warded due to Surgery - ICU / HDU",
-              i => {
-                const units = hospitalClaimUnitCounts[i - 1];
-                if (units === 0) return "<br> Not Available";
-                return `<br>• RM${(50 * units).toLocaleString()} per day<br>• RM${(100 * units).toLocaleString()} per day`;
-              }
-            );
+        table += row(
+          `Hospital Cash Benefit<span class="q-detail-sub">&bull; Surgery - Normal Room / ICU &amp; HDU</span>`,
+          i => {
+            const units = hospitalClaimUnitCounts[i - 1];
+            if (units === 0) return "—";
+            return `RM${(50 * units).toLocaleString()} / RM${(100 * units).toLocaleString()}<span class="q-detail-sub">per day (${units} unit${units === 1 ? "" : "s"})</span>`;
+          }
+        );
           }
         }
         table += row("Cash Value - Year 20 (5% Average Per Year)", i => formatCurrencyDisplay(document.getElementById(`cv20${i}`).value));
         
 
-      table += `</table>`;
+      table += `</tbody></table>`;
       const tableArea = document.getElementById("table-area");
       if (tableArea) tableArea.innerHTML = table;
+
+      // Populate coral-rose highlight note pills (inspired by reference design)
+      const qNotes = document.getElementById("qNotes");
+      if (qNotes) {
+        const notes = [];
+        notes.push({
+          alt: false,
+          icon: "fa-circle-info",
+          text: "1. Figures shown are indicative summaries sourced from PruBSN Mobility for illustration purposes only."
+        });
+        notes.push({
+          alt: true,
+          icon: "fa-shield-halved",
+          text: "2. Actual benefits, waiting periods, exclusions, and final contribution are subject to official Product Disclosure Sheet & underwriting approval."
+        });
+        if (selected.type === "medical") {
+          notes.push({
+            alt: false,
+            icon: "fa-hospital",
+            text: "3. Medical card contributions are not guaranteed and may be subject to repricing based on overall medical inflation and claims experience."
+          });
+        }
+        qNotes.innerHTML = notes
+          .map(n => `<div class="q-note-bar${n.alt ? " alt" : ""}"><i class="fa-solid ${n.icon}" aria-hidden="true"></i><span>${n.text}</span></div>`)
+          .join("");
+      }
       
       const pdfContent = document.getElementById("pdf-content");
       if (pdfContent) {
-        pdfContent.style.display = "block";
+        pdfContent.className = `theme-${selectedTheme} pdf-export-mode a4-preview-mode`;
+        document.getElementById("quotation-preview-frame").hidden = false;
         // Apply theme class
-        pdfContent.className = `theme-${selectedTheme}`;
+        fitA4Preview();
         pdfContent.scrollIntoView({ behavior: "smooth" });
       }
       
@@ -2320,10 +2828,10 @@
       // statusEl.innerText = "⏳ Downloading...";
 
       sendToGoogleSheet("Download")
-        .then(() => {
+        .catch(() => {})
+        .then(async () => {
           try {
-            downloadPDF();
-            // statusEl.innerText = "✅ Downloaded";
+            await downloadPDF();
             setTimeout(() => {
               statusEl.innerText = "";
             }, 2000);
@@ -2332,27 +2840,114 @@
             downloadBtn.disabled = false;
             downloadBtnText.textContent = "Download PDF";
           }
-        })
-        .catch(() => {
-          statusEl.innerText = "❌ Failed to send data";
-          downloadBtn.classList.remove("loading");
-          downloadBtn.disabled = false;
-          downloadBtnText.textContent = "Download PDF";
         });
     }
 
-    function downloadPDF() {
-      const fileName = (document.getElementById("prospect_name").value || "quotation") + "_quotation.pdf";
-      html2pdf()
-        .set({
-          margin: 0,
-          filename: fileName,
-          image: { type: 'jpeg', quality: 0.98, backgroundColor: '#ffffff' },
-          html2canvas: { scale: 2, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        })
-        .from(document.getElementById("pdf-content"))
-        .save();
+    async function downloadPDF() {
+      const source = document.getElementById("pdf-content");
+      if (!source) return;
+
+      const rawName = (document.getElementById("prospect_name").value || "quotation").trim();
+      const safeName = rawName.replace(/[^a-zA-Z0-9_-]+/g, "_") || "quotation";
+      const fileName = `${safeName}_quotation.pdf`;
+
+      // Render an offscreen fixed-width A4 clone so iPhone, Android & Desktop
+      // all generate the exact same crisp, full-width portrait PDF.
+      const host = document.createElement("div");
+      host.style.cssText = "position:absolute;left:-10000px;top:0;width:794px;height:1123px;z-index:-1;background:#ffffff;pointer-events:none;overflow:hidden;";
+
+      const clone = source.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.id = "pdf-content";
+      clone.className = `theme-${selectedTheme} pdf-export-mode`;
+      clone.style.removeProperty("transform");
+      clone.style.removeProperty("transform-origin");
+      clone.style.removeProperty("left");
+      clone.style.removeProperty("height");
+      clone.style.removeProperty("min-height");
+      host.appendChild(clone);
+      document.body.appendChild(host);
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        // Wait for images inside clone to finish loading
+        const imgs = Array.from(clone.querySelectorAll("img"));
+        await Promise.all(
+          imgs.map(img =>
+            img.complete
+              ? Promise.resolve()
+              : new Promise(resolve => {
+                  img.addEventListener("load", resolve, { once: true });
+                  img.addEventListener("error", resolve, { once: true });
+                })
+          )
+        );
+        // Tiny pause for layout settle on iOS Safari
+        await new Promise(r => setTimeout(r, 120));
+
+        const A4_W = 794;  // 210mm @ 96dpi
+        const A4_H = 1123; // 297mm @ 96dpi
+        const bgHex = selectedTheme === "dark" ? "#121216" : "#ffffff";
+
+        // Tighten row spacing automatically if taller than one A4 sheet
+        if (clone.scrollHeight > A4_H) {
+          clone.classList.add("pdf-compact");
+        }
+
+        // Fixed exact A4 page frame (if still taller, scale proportionally to fit cleanly)
+        const measuredH = Math.ceil(clone.scrollHeight);
+        host.style.width = A4_W + "px";
+        host.style.height = A4_H + "px";
+        host.style.overflow = "hidden";
+        host.style.background = bgHex;
+
+        if (measuredH > A4_H) {
+          const fitScale = A4_H / measuredH;
+          clone.style.transformOrigin = "top center";
+          clone.style.transform = `scale(${fitScale.toFixed(4)})`;
+          clone.style.minHeight = measuredH + "px";
+        } else {
+          clone.style.height = A4_H + "px";
+        }
+
+        await new Promise(r => setTimeout(r, 80));
+
+        await html2pdf()
+          .set({
+            margin: 0,
+            filename: fileName,
+            image: { type: "jpeg", quality: 0.96 },
+            html2canvas: {
+              scale: 2,
+              useCORS: true,
+              allowTaint: false,
+              backgroundColor: bgHex,
+              windowWidth: A4_W,
+              width: A4_W,
+              height: A4_H,
+              x: 0,
+              y: 0,
+              scrollX: 0,
+              scrollY: 0
+            },
+            jsPDF: {
+              unit: "mm",
+              format: "a4",
+              orientation: "portrait",
+              compress: true
+            }
+          })
+          .from(clone)
+          .save();
+      } catch (err) {
+        console.error("PDF export error:", err);
+        const statusEl = document.getElementById("downloadStatus");
+        if (statusEl) statusEl.innerText = "Unable to generate PDF. Please try again or screenshot the preview.";
+      } finally {
+        if (host.parentNode) host.parentNode.removeChild(host);
+      }
     }
 
     loadMedicalTemplate().then(() => {
@@ -2365,6 +2960,8 @@
 
       updateSummaryDisplay();
     });
+
+    window.addEventListener("resize", fitA4Preview);
 
   </script>
 

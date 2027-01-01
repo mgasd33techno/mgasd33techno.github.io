@@ -539,6 +539,8 @@ window.MGAS_TRANSLATIONS = {
     "We Are Here to Listen & Help": "Kami Sedia Mendengar & Membantu",
     "Have a question about medical protection, hibah, or reviewing an existing plan? Reach out via WhatsApp for the fastest response, or send us an enquiry below.":
       "Ada soalan tentang perlindungan perubatan, hibah atau semakan pelan sedia ada? Hubungi kami melalui WhatsApp untuk maklum balas pantas, atau hantar pertanyaan di bawah.",
+    "Have a question about medical protection, hibah, or reviewing an existing plan? Reach out via WhatsApp, phone, email, or visit our Alor Setar office.":
+      "Ada soalan tentang perlindungan perubatan, hibah atau semakan pelan sedia ada? Hubungi kami melalui WhatsApp, telefon, e-mel, atau kunjungi pejabat kami di Alor Setar.",
     "Direct Channels": "Saluran Terus",
     "Speak With MGAS": "Hubungi MGAS",
     "Prefer a direct chat? WhatsApp is our fastest channel for scheduling a consultation in Alor Setar or online across Malaysia.":

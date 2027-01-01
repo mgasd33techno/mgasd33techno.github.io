@@ -23,12 +23,10 @@ window.MGAS_CONFIG = {
     whatsappDefaultMessage:
       "Assalamualaikum / Hi MGAS, I would like to enquire about your Takaful solutions.",
     email: "mgaspru2017@gmail.com",
-    // Editable placeholder — replace with exact verified office street address
-    addressLine1: "[Insert Street Address / Unit No.]",
-    addressLine2: "[Insert Postal Code] Alor Setar, Kedah, Malaysia",
-    addressIsPlaceholder: true,
-    // Editable placeholder — replace with exact Google Maps pin URL once address is confirmed
-    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Alor+Setar+Kedah+Malaysia",
+    addressLine1: "No. 70-C, Lebuhraya Darulaman,",
+    addressLine2: "Alor Setar, Kedah, Malaysia",
+    addressIsPlaceholder: false,
+    googleMapsUrl: "https://share.google/C66o0mb2APc398UUO",
     officeHours: "Sunday – Thursday: 9:00 AM – 5:30 PM (By appointment on weekends & public holidays)"
   },
 
