@@ -240,6 +240,14 @@
       grid-template-columns: 1fr;
     }
 
+    .hidden-input-group {
+      display: none;
+    }
+
+    .hidden-input-group.visible {
+      display: block;
+    }
+
     .smoke-toggle {
       display: flex;
       gap: 10px;
@@ -342,6 +350,21 @@
       background: var(--gold);
       color: #111;
       border-color: var(--gold);
+    }
+
+    .button-group.copayment-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    }
+
+    .button-group.copayment-options button {
+      width: 100%;
+      min-width: 0;
+      padding: 12px 10px;
+      line-height: 1.35;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      border-radius: 14px;
     }
 
     .hospital-claim-stepper button {
@@ -2360,7 +2383,7 @@
             ${selected.type === 'medical' ? `
             <div style="grid-column: 1 / -1;">
               <label>Co-Payment Options</label>
-              <div id="coPaymentButtons${i}" class="button-group"></div>
+              <div id="coPaymentButtons${i}" class="button-group copayment-options"></div>
             </div>
             ` : ''}
           </div>
